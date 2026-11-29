@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+- Use Harbor's shared board styles and theme tokens when Harbor 2.3.0 is installed.
+- Use HTML hidden attributes for collapsed boards and inactive board controls.
+
 ## 2.0.0 — 2026-11-17
 
 First release of the maintained fork (upstream 1.5.2).

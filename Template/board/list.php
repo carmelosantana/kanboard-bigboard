@@ -18,7 +18,7 @@
 
         <?php foreach ($projects as $project): ?>
             <?php $isStarred = in_array((int) $project['id'], $starred, true) ?>
-            <div class="selitem" style="display: block;">
+            <div class="selitem">
                 <label class="sel">
                     <input type="checkbox" name="selection[]" class="<?= $isStarred ? 'fav' : '' ?>" value="<?= (int) $project['id'] ?>" <?= in_array((int) $project['id'], $selected, true) ? 'checked' : '' ?>>
                     <span>

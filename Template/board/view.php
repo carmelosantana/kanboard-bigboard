@@ -6,9 +6,9 @@
         <?php endif ?>
         <div class="btn bbprojectcollapse" data-url="<?= $this->url->href('BoardAjaxController', 'collapseProject', ['plugin' => 'Bigboard', 'project_id' => $project['id']]) ?>">
             <span class="collapsible" data-project-id="<?= (int) $project['id'] ?>" id="head-<?= (int) $project['id'] ?>">
-                <i id="open-<?= (int) $project['id'] ?>" style="display:<?= $is_collapsed ? 'none' : 'inline-block' ?>" class="fa fa-folder-open open"></i>
-                <i id="close-<?= (int) $project['id'] ?>" style="display:<?= $is_collapsed ? 'inline-block' : 'none' ?>" class="fa fa-folder close"></i>
-                <i id="wip-<?= (int) $project['id'] ?>" style="display:none" class="fa fa-cog fa-spin fa-fw"></i>
+                <span id="open-<?= (int) $project['id'] ?>" class="open"<?= $is_collapsed ? ' hidden' : '' ?>><i class="fa fa-folder-open"></i></span>
+                <span id="close-<?= (int) $project['id'] ?>" class="close"<?= $is_collapsed ? '' : ' hidden' ?>><i class="fa fa-folder"></i></span>
+                <span id="wip-<?= (int) $project['id'] ?>" hidden><i class="fa fa-cog fa-spin fa-fw"></i></span>
             </span>
             <small>#<?= (int) $project['id'] ?></small>
             <?php if ($is_starred): ?><i class="fa fa-star" title="<?= t('Favorite project') ?>"></i><?php endif ?>
@@ -20,7 +20,7 @@
         </div>
     </div>
 
-    <div class="BBcontent" data-project-id="<?= (int) $project['id'] ?>" style="display:<?= $is_collapsed ? 'none' : 'block' ?>">
+    <div class="BBcontent" data-project-id="<?= (int) $project['id'] ?>"<?= $is_collapsed ? ' hidden' : '' ?>>
         <?= $this->render('bigboard:board/table_container', [
             'project' => $project,
             'swimlanes' => $swimlanes,

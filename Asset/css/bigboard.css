@@ -1,8 +1,9 @@
 .selitem {
+    display: block;
     border-radius: 4px;
-    border: 1px solid #ddd;
-    color: #333;
-    background-color: rgba(200,200,200,0.1);
+    border: 1px solid var(--border, #ddd);
+    color: var(--foreground, #333);
+    background-color: var(--card, #c8c8c81a);
     margin-bottom: 4px;
     white-space: nowrap;
     padding: 2px;
@@ -10,11 +11,11 @@
 }
 
 .selitem:hover {
-    background-color: rgba(200,200,200,0.3);
+    background-color: var(--secondary, #c8c8c84d);
 }
 
 div.selitem input[type=checkbox]:checked + span {
-    background-color: rgba(255,200,0,0.3);
+    background-color: var(--highlight, #ffc8004d);
     font-weight: bold;
     padding: 3px;
     border-radius: 5px;
@@ -40,4 +41,9 @@ div.selitem input[type=checkbox]:checked + span {
 
 label.sel {
     margin-top: -1px;
-}.bigboard-status { text-align: center; color: lightgray; }
+}
+
+.bigboard-status {
+    text-align: center;
+    color: var(--muted-foreground, #d3d3d3);
+}

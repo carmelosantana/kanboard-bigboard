@@ -23,6 +23,10 @@ class Plugin extends Base
         $this->template->hook->attach('template:dashboard:page-header:menu', 'bigboard:header/bigboard_header_link');
         $this->template->hook->attach('template:project-header:view-switcher', 'bigboard:header/bigboard_header_link');
 
+        $this->hook->on('kit:modules', static fn (string $controller, ?string $plugin): array =>
+            $controller === 'Bigboard' && $plugin === 'Bigboard' ? ['board'] : []
+        );
+
         if ($this->request->getStringParam('plugin') === 'Bigboard') {
             $this->template->setTemplateOverride('board/table_container', 'bigboard:board/table_container');
             $this->template->setTemplateOverride('board/table_tasks', 'bigboard:board/table_tasks');
