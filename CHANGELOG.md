@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## 2.1.0 — 2026-11-30
 
 - Use Harbor's shared board styles and theme tokens when Harbor 2.3.0 is installed.
 - Use HTML hidden attributes for collapsed boards and inactive board controls.
