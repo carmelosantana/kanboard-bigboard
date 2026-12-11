@@ -1,8 +1,8 @@
 <section id="main">
     <div class="header btnbox">
         <?php if ($this->user->hasProjectAccess('ProjectViewController', 'show', $project['id'])): ?>
-            <?= $this->url->icon('cog', '', 'ProjectViewController', 'show', ['project_id' => $project['id']], false, 'btn') ?>
-            <?= $this->modal->mediumButton('plus', '', 'SwimlaneController', 'create', ['project_id' => $project['id']]) ?>
+            <?= $this->url->icon('cog', '', 'ProjectViewController', 'show', ['project_id' => $project['id']], false, 'btn', t('Project settings')) ?>
+            <?= $this->url->icon('plus', '', 'SwimlaneController', 'create', ['project_id' => $project['id']], false, 'js-modal-medium btn', t('Add a new swimlane')) ?>
         <?php endif ?>
         <div class="btn bbprojectcollapse" data-url="<?= $this->url->href('BoardAjaxController', 'collapseProject', ['plugin' => 'Bigboard', 'project_id' => $project['id']]) ?>">
             <span class="collapsible" data-project-id="<?= (int) $project['id'] ?>" id="head-<?= (int) $project['id'] ?>">

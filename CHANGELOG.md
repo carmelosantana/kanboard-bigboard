@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.2.0 — 2026-12-11
+
+- List BigBoard in Harbor's app launcher and give its menu link an icon.
+- Quieter selection rows and icon buttons on the board page.
+
 ## 2.1.0 — 2026-11-30
 
 - Use Harbor's shared board styles and theme tokens when Harbor 2.3.0 is installed.

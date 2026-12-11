@@ -26,6 +26,14 @@ class Plugin extends Base
         $this->hook->on('kit:modules', static fn (string $controller, ?string $plugin): array =>
             $controller === 'Bigboard' && $plugin === 'Bigboard' ? ['board'] : []
         );
+        // Harbor's launcher and command palette list the board from this entry.
+        $this->hook->on('kit:apps', static fn (): array => [[
+            'id' => 'bigboard.board',
+            'label' => t('BigBoard'),
+            'icon' => 'th-large',
+            'route' => ['Bigboard', 'index', 'plugin' => 'Bigboard'],
+            'keywords' => ['all projects', 'boards', 'overview', 'kanban'],
+        ]]);
 
         if ($this->request->getStringParam('plugin') === 'Bigboard') {
             $this->template->setTemplateOverride('board/table_container', 'bigboard:board/table_container');
@@ -60,7 +68,7 @@ class Plugin extends Base
 
     public function getPluginVersion()
     {
-        return '2.1.0';
+        return '2.2.0';
     }
 
     public function getPluginHomepage()
