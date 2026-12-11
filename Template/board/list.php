@@ -4,16 +4,13 @@
     </div>
     <form method="post" action="<?= $this->url->href('Bigboard', 'saveList', ['plugin' => 'Bigboard']) ?>" autocomplete="off">
         <?= $this->form->csrf() ?>
-        <div>
-            <small>
-                <span class="btn" id="selectAll"><?= t('check') ?> <b><?= t('everything') ?></b></span>
-                <span class="btn" id="clearAll"><?= t('uncheck') ?> <b><?= t('everything') ?></b></span>
-                <?php if (! empty($starred)): ?>
-                    <span class="btn" id="addStar"><?= t('add') ?> <b><?= t('favorites') ?></b></span>
-                    <span class="btn" id="onlyStar"><?= t('check') ?> <u><?= t('only') ?></u> <b><?= t('favorites') ?></b></span>
-                <?php endif ?>
-                <hr>
-            </small>
+        <div class="bigboard-select-actions">
+            <span class="btn" id="selectAll"><?= t('check') ?> <b><?= t('everything') ?></b></span>
+            <span class="btn" id="clearAll"><?= t('uncheck') ?> <b><?= t('everything') ?></b></span>
+            <?php if (! empty($starred)): ?>
+                <span class="btn" id="addStar"><?= t('add') ?> <b><?= t('favorites') ?></b></span>
+                <span class="btn" id="onlyStar"><?= t('check') ?> <u><?= t('only') ?></u> <b><?= t('favorites') ?></b></span>
+            <?php endif ?>
         </div>
 
         <?php foreach ($projects as $project): ?>
